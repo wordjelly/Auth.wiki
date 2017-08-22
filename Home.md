@@ -4,6 +4,7 @@
 - Create a parameter sanitizer, and place it in lib/model_name/parameter_sanitizer.rb, it should look like the following
 
 `
+
     class User::ParameterSanitizer < Devise::ParameterSanitizer
 
       def initialize(resource_class, resource_name, params)
