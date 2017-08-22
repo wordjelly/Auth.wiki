@@ -21,6 +21,7 @@
 `
 - Then in the ApplicationController make sure to add the following block
 `
+
         protected
 
         def devise_parameter_sanitizer
