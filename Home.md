@@ -1,7 +1,7 @@
-#Checklist for creating a new model
+# Checklist for creating a new model
 
-- Include the Auth::UserConcern
-- Create a parameter sanitizer, and place it in lib/model_name/parameter_sanitizer.rb, it should look like the following
+- Include the __Auth::UserConcern__
+- Create a parameter_sanitizer.rb, and place it in lib/model_name/parameter_sanitizer.rb. Here __name__ is an optional attribute that I added onto the model, you can add any number of such attributes, but all of them have to be specified in the parameter sanitizer.
 
 `
 
