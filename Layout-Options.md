@@ -8,7 +8,7 @@ The navbar partial offers customization in the form of the following content_for
 
 The navbar normally calls a _personalization.html.erb partial, that is responsible for rendering the sign_in, sign_out, settings and profile links mentioned above.
 This personalization partial also supports customization by allowing you to add more links to the left of the already existing links. To do this it calls:
-* __personalization_nav_links__ : this is another content_for block, that will add <li> elements to the left of those normally added by the personalization partial.
+* __personalization_nav_links__ : this is another content_for block, that will add li elements to the left of those normally added by the personalization partial. Note that the personalization partial only renders its content if there is a current resource, Hence any links you want to add by means of this block will only be rendered if there is a resource.
 
 ## Use
 
