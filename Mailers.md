@@ -1,7 +1,20 @@
 ## Premailer-rails(For css pre-processing)
 
 premailer-rails is added as a gem into the daughter app. It does not seem to work if added as a gem into the engine itself.
-No additional configuration is needed other than adding the gem to the Gemfile.
+No additional configuration is needed other than adding the gem to the Gemfile. With pre-mailer , as long as you add the following into your layout:
+
+```
+<html>
+  <head>
+  	<%= stylesheet_link_tag    "auth/application", media: "all" %>
+  	<%= stylesheet_link_tag    "https://fonts.googleapis.com/icon?family=Material+Icons", media: "all" %>
+  </head>
+  <body>
+    <%= yield %>
+  </body>
+</html>
+```
+So premailer-rails will now pick up whatever stylesheet was mentioned, here and use it. So you can style your templates as if they are normal html.erb views, using all the css classes like usual.
 
 
 ## MailGun configuration options
@@ -31,9 +44,9 @@ rails g mailer MyMailer
 After that edit it so that it subclasses from Auth::Notifier.
 Then edit the mailer.html.erb layout as your app needs. 
 Then create a view called notification.html.erb in your views/my_mailer/ directory.
-Suppose you don't provide this view, it will fall back on the view defined in the engine, and render that view into the layout of your application. Kindly note that , in the view provided in the engine, styling is done by means of traditional class attributes. 
 
-Without premailer-rails, and if you decide to use the views defined in the engine, none of the styling will apply. On the other hand, if you use your own views, you do not need to include premailer-rails, and you can specify styles as you please.
+Suppose you don't provide this view, the delivery will fail, saying missing template. There is currently no way to reference the template in the engine, and so for the moment you need to provide your own template. 
+
 
 ## ActionMailer and Sidekiq
 
