@@ -10,8 +10,30 @@ MailGun is just an adapter for action_mailer. It's configuration is specified in
 
 ## Auth::Notifier
 
-This is the default mailer used by the engine, for notifications. It uses the layout specified in the views/layouts/auth/mailer.html.erb. In this layout, the application.css file of the engine is included in the head. 
-Without premailer-rails , none of the styling in any of the mailer view files, will apply. This is because the engine styles its views, using traditional html classes, and these can only be seen if premailer is enabled in the daughter app.
+This is the default mailer used by the engine, for notifications. It inherits from ::ApplicationMailer, i.e from the base mailer of the daughter app , and __NOT__ from the engines base mailer. It will thus use the layout specified in the daughter app.(mailer.html.erb)
+It has only one method: 
+
+```
+def notification(resource,notification)
+    @resource = resource
+    @notification = notification
+    mail to: @resource.email, subject: @notification.email_subject
+end
+```
+
+It will look for a view , named notification.html.erb.
+To use this mailer, create a mailer in the daughter app using 
+
+```
+rails g mailer MyMailer
+```
+
+After that edit it so that it subclasses from Auth::Notifier.
+Then edit the mailer.html.erb layout as your app needs. 
+Then create a view called notification.html.erb in your views/my_mailer/ directory.
+Suppose you don't provide this view, it will fall back on the view defined in the engine, and render that view into the layout of your application. Kindly note that , in the view provided in the engine, styling is done by means of traditional class attributes. 
+
+Without premailer-rails, and if you decide to use the views defined in the engine, none of the styling will apply. On the other hand, if you use your own views, you do not need to include premailer-rails, and you can specify styles as you please.
 
 ## ActionMailer and Sidekiq
 
