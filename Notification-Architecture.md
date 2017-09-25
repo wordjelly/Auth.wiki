@@ -31,11 +31,19 @@ After this the rest of the handling is done by the notification_concern.
 ### Sms Notification
 
 1. Calls send_sms_background, which normally will call send_sms directly. send_sms_background should be overridden in your notification object if you want to send the sms by a background job(basically call send_sms inside the background job.)
-2. send_sms
+2. send_sms looks like this:
 
+```
+    def send_sms(resource)
+        if self.sms_send_count < max_retry_count
+	    self.sms_send_count+=1
+	    create_notification_response(yield,"sms")
+	    self.save
+        end
+    end
+``` 
+It checks if the sms_send_count is greater less than the max_retry_count(this can be overriden in your notification concern to suit your needs), and then calls __create_notification_response__.
 
+create_notification_response looks like this:
 
-
-
-## Flow of events for Sms Notification
 
