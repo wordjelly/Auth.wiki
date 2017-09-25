@@ -46,4 +46,39 @@ It checks if the sms_send_count is greater less than the max_retry_count(this ca
 
 create_notification_response looks like this:
 
+```
+
+def create_notification_response(response,type)
+		notification_response = Auth.configuration.notification_response_class.constantize.new(notification_type: type, parent_notification_id: self.id.to_s)
+		notification_response.add_response(response)
+		notification_response.set_webhook_identifier
+		notification_response.save
+end
+
+```
+
+It checks the configuration for a notification response class, instantiates a new notification_response object, and then adds the #response to that notification response object.
+The #response here is whatever the 'yield' block of the send_sms method returns.
+How this works is that wherever send_sms is called it is expected to be called as follows:
+
+```
+notification.send_sms do 
+   ## expected to return a string which is a valid json object.
+   ## basically the yield , yields whatever is the return value of this block.
+   ## if send_sms is not called with a block, then nil will be added to the notification response.
+end
+```
+### Notification Response Object and Concern.
+
+
+It is necessary to create a model that implements the notification_response concern. 
+The function of this object is a way to keep track of the notifications sent, and acknowledge their send success or failure by means of webhooks.
+
+The notification_response object has three attributes:
+
+
+1. parent_notification_id : a string id of the parent notification
+2. webhook_identifier: a string identifier with which this notification response can be tracked using 
+3. responses: an array, to hold the string versions of json objects that constitute the responses from sending the notification
+4. notification_type: a string that tells the type of notification , it can be 'sms','email','mobile' or 'desktop'
 
