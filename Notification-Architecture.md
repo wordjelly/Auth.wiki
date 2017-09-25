@@ -2,8 +2,11 @@
 
 ## Requirements:
 
-1. In the configuration file : mailer_class
+1. In the configuration file : mailer_class name
 2. A model that implements the Auth::Concerns::NotificationConcern
+3. A model that implements the Auth::Concerns::NotificationResponseConcern
+4. In the configuration file : notification class name
+5. In the configuration file : notification_response class name
 
 ## Entry Point
 
