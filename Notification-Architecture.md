@@ -59,7 +59,6 @@ end
 
 It checks the configuration for a notification response class, instantiates a new notification_response object, and then adds the #response to that notification response object.
 The #response here is whatever the 'yield' block of the send_sms method returns.
-How this works is that wherever send_sms is called it is expected to be called as follows:
 
 ```
 notification.send_sms do 
@@ -70,15 +69,15 @@ end
 ```
 ### Notification Response Object and Concern.
 
-
 It is necessary to create a model that implements the notification_response concern. 
 The function of this object is a way to keep track of the notifications sent, and acknowledge their send success or failure by means of webhooks.
 
-The notification_response object has three attributes:
-
+The notification_response object has four attributes:
 
 1. parent_notification_id : a string id of the parent notification
 2. webhook_identifier: a string identifier with which this notification response can be tracked using 
 3. responses: an array, to hold the string versions of json objects that constitute the responses from sending the notification
 4. notification_type: a string that tells the type of notification , it can be 'sms','email','mobile' or 'desktop'
+
+In the code block, above, notification_response.set_webhook_identifier is called to define an identifier that will be used to lookup this notification , when a webhook is triggered. This method should be overridden to extract the webhook identifier from the last notification response, or in any way that is deemed fit.
 
