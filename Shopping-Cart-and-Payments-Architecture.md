@@ -4,15 +4,15 @@ The following concerns and classes are provided by the engine:
 
 ## Model Concerns:
 
-### 1. Auth::Shopping::CartConcern
+#### 1. Auth::Shopping::CartConcern
 
-### 1a.  Brief Description of Methods:
+#### 1a.  Brief Description of Methods:
        
-### 1b.  Integration with Controller:
+#### 1b.  Integration with Controller:
 
-### 1c.  Flow of Events:
+#### 1c.  Flow of Events:
 
-### 1d.  How to Use:
+#### 1d.  How to Use:
 
 
 
