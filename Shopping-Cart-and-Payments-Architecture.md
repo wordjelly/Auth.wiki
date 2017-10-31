@@ -8,11 +8,13 @@ The following concerns and classes are provided by the engine:
 ### 1. Auth::Shopping::CartConcern
 
 
-#### 1a.  Brief Description of Methods:
+#### 1a.  How It Works:
+
+The cart 
        
 #### 1b.  Integration with Controller:
 
-#### 1c.  Flow of Events:
+#### 1c.  Description of Methods:
 
 #### 1d.  How to Use:
 
