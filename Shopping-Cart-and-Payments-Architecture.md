@@ -41,10 +41,6 @@ For eg. if you decided to purchase 5 things from the
 e-shop You would combine them all into an order.
 Then you would pay for it.
 
-
-## Basic flow of Events:
-
-
 1. When you want to add an item to your 'cart', you 
    create a new CartItem object.
 
