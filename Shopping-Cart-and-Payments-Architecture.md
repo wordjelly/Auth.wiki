@@ -3,7 +3,7 @@
 The following concerns and classes are provided by the engine:
 
 ## Model Concerns:
----
+
 
 1. Auth::Shopping::CartConcern
 
@@ -14,20 +14,21 @@ The following concerns and classes are provided by the engine:
 4. Auth::Shopping::PayUMoneyConcern
 
 5. Auth::Shopping::ProductConcern
+---
 
 
 ## Controller Concerns::
----
+
 
 1. Auth::Shopping::CartControllerConcern
 
 2. Auth::Shopping::CartItemControllerConcern
 
 3. Auth::Shopping::PaymentControllerConcern
+---
 
 
 ## How It Works::
----
 
 __Cart Item__ ->  Anything that can be bought.
 
@@ -40,9 +41,10 @@ For eg. if you decided to purchase 5 things from the
 e-shop
 You would combine them all into an order.
 Then you would pay for it.
+---
+
 
 ## Basic flow of Events:
----
 
 1. When you want to add an item to your 'cart', you 
    create a new CartItem object.
@@ -60,4 +62,4 @@ Then you would pay for it.
 
 5. Once a cart item is added to a Cart, it is no longer listed in
    #index on the CartItemControllerConcern.
-
+---
