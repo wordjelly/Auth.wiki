@@ -5,20 +5,7 @@ The following concerns and classes are provided by the engine:
 ## Model Concerns:
 ---
 
-### 1. Auth::Shopping::CartConcern
-
-
-#### 1a.  How It Works:
-
-The cart 
-       
-#### 1b.  Integration with Controller:
-
-#### 1c.  Description of Methods:
-
-#### 1d.  How to Use:
-
-
+1. Auth::Shopping::CartConcern
 
 2. Auth::Shopping::CartItemConcern
 
@@ -35,4 +22,23 @@ The cart
 2. Auth::Shopping::CartItemControllerConcern
 
 3. Auth::Shopping::PaymentControllerConcern
+
+## How It Works::
+
+__Cart Item__ ->  Anything that can be bought.
+__Cart__ -> Many Cart Item's grouped together.
+__Payment__ -> A given Cart can accept any number
+of payment objects.
+
+For eg. if you decided to purchase 5 things from the 
+e-shop
+You would combine them all into an order.
+Then you would pay for it.
+
+## Basic flow of Events:
+
+1.When you want to add an item to your 'cart', you 
+create a new CartItem object
+
+2.
 
