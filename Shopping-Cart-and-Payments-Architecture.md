@@ -58,3 +58,30 @@ Then you would pay for it.
 5. Once a cart item is added to a Cart, it is no longer listed in
    #index on the CartItemControllerConcern.
 
+6. You can make a payment to the cart by calling #create on the payments controller.
+
+7. While calling #create, you are required to provide the cart_id, 
+   the payment_type and the resource_id(user_id).
+
+9. Before saving the payment, it will call a callback -> specific for the payment type.
+
+10. While the payment is being created, only callbacks for cash, cheque and card 
+    are called.
+    Callback for gateway is not called. Callback for gateway is called only on
+    payment #update
+
+11. Gateway is handled like this , because usually gateway's have a 
+    callback step from the gateway page.
+
+12. For gateway the flow is : payment #create -> payment #show -> redirect to gateway page
+    -> gateway page redirects on payment complete to payment #update -> do gateway callback
+    to check if the payment was valid.
+
+13. Payment has three statuses : success, failure or pending. 
+
+14. When the payment_status changes, it triggers a callback to decide how many of the items,
+    in the cart can be considered as to have been paid.
+
+15. The callback takes all successfull payments, adds them up , and then sequentially debits 
+    the value of each cart_item from the total. If a cart item is considered as payed for,
+    then it sets the item as accepted.
