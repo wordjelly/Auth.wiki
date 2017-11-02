@@ -77,7 +77,8 @@ Then you would pay for it.
     -> gateway page redirects on payment complete to payment #update -> do gateway callback
     to check if the payment was valid.
 
-13. Payment has three statuses : success, failure or pending. 
+13. Payment has three statuses : success, failure or pending. Whenever a payment callback is successfull,
+    it updates the payment status to success. Otherwise to failure.
 
 14. When the payment_status changes, it triggers a callback to decide how many of the items,
     in the cart can be considered as to have been paid.
