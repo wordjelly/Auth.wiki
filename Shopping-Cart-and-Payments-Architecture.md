@@ -67,9 +67,16 @@ Then you would pay for it.
     a. before_save : it is called before_create or before_update. 
        In this callback an attr_accessor called "cart" is set on the payment. This is the cart which the payment is being made to. After setting the cart, it also calls "prepare_cart", on the cart instance.
     b. Prepare_cart : This function is defined in the CartConcern. It does the following:
-        i. find_cart_items : Finds all the cart_items in the cart , and sets them as an array attr_accessor on the cart called "cart_items".
-        ii. set_cart_price : Adds the prices of all the cart_items set above and totals them, and sets them on an attr_accessor called "cart_price".
-        iii. 
+
+        i. **find_cart_items** : Refers to array of all items in the cart. 
+Sets them as an array attr_accessor on the cart called "cart_items".
+        ii. **set_cart_price** : Refers to the total price of all items in the cart.
+Adds the prices of all the cart_items set above and totals them, and sets them on an attr_accessor called "cart_price".
+        iii. **set_cart_payments**: Refers to array of all payments made to this cart.
+Takes all the payments that have this cart_id on them, and sets them as an array attr_accessor called "cart_payments". This will include the current payment if this is an update action, and will not include the current payment if this is a create action.
+        iv. **set_cart_paid_amount**: Refers to the total of all payments *successfully* made to this cart.
+This is calculated by taking all the payments made to the cart(set above) and then adding their amounts. It simultaneously also sets the cart_credit to the same amount. Basically the credit is initially all the money paid into the cart.
+        v. **set_cart_pending_balance**: Refers to how much money the customer owes the cart. It basically subtracts from the cart_price the cart_paid_amount.
 
 9. Before saving the payment, it will call a callback -> specific for the payment type.
 
