@@ -65,7 +65,11 @@ Then you would pay for it.
 8. Order of callbacks in the payment concern:
 
     a. before_save : it is called before_create or before_update. 
-       In this callback an attr_accessor called "cart" is set on the payment. This is the cart which the payment is being made to.
+       In this callback an attr_accessor called "cart" is set on the payment. This is the cart which the payment is being made to. After setting the cart, it also calls "prepare_cart", on the cart instance.
+    b. Prepare_cart : This function is defined in the CartConcern. It does the following:
+        i. find_cart_items : Finds all the cart_items in the cart , and sets them as an array attr_accessor on the cart called "cart_items".
+        ii. set_cart_price : Adds the prices of all the cart_items set above and totals them, and sets them on an attr_accessor called "cart_price".
+        iii. 
 
 9. Before saving the payment, it will call a callback -> specific for the payment type.
 
