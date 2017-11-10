@@ -81,9 +81,3 @@ This is calculated by taking all the payments made to the cart(set above) and th
     
    After this calls a function called **payment_callback**. This basically calls the right callback i.e cash, card, cheque or gateway based on the payment_type. It executes gateway only if the document is not new, i.e this is an update. It will call the other three, only if the document is_new, i.e this is a create. The payment callback yields a block -> this simply checks if the payment_status has changed and then calls update_cart_items_accepted described below.
    
-14. When the payment_status changes, it triggers a callback to decide how many of the items,
-    in the cart can be considered as to have been paid.
-
-15. The callback takes all successfull payments, adds them up , and then sequentially debits 
-    the value of each cart_item from the total. If a cart item is considered as payed for,
-    then it sets the item as accepted.
