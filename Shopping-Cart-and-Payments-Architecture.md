@@ -76,6 +76,9 @@ Takes all the payments that have this cart_id on them, and sets them as an array
 This is calculated by taking all the payments made to the cart(set above) and then adding their amounts. It simultaneously also sets the cart_credit to the same amount. Basically the credit is initially all the money paid into the cart.
         5. **set_cart_pending_balance**: Refers to how much money the customer owes the cart. It basically subtracts from the cart_price the cart_paid_amount.
 
+So at the end of prepare_cart we have set all the above as accessors on the cart. The cart_credit and cart_total_paid amount are the same and equal to the sum of all successfull payments on the cart.
+
+
 9. Before saving the payment, it will call a callback -> specific for the payment type.
 
 10. While the payment is being created, only callbacks for cash, cheque and card 
