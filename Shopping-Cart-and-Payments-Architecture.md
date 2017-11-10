@@ -60,8 +60,12 @@ Then you would pay for it.
 
 6. You can make a payment to the cart by calling #create on the payments controller.
 
-7. While calling #create, you are required to provide the cart_id, 
-   the payment_type and the resource_id(user_id).
+7. Payment validates for the presence of cart_id, payment_type, amount, resource_class and resource_id. Of these only cart_id, payment_type and amount are permitted to be sent in by the controller. The other two are assigned internally in the controller create action.
+
+8. Order of callbacks in the payment concern:
+
+    a. before_save : it is called before_create or before_update. 
+       In this callback an attr_accessor called "cart" is set on the payment. This is the cart which the payment is being made to.
 
 9. Before saving the payment, it will call a callback -> specific for the payment type.
 
