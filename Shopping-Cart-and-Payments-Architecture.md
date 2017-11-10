@@ -62,11 +62,11 @@ Then you would pay for it.
 
 7. Payment validates for the presence of cart_id, payment_type, amount, resource_class and resource_id. Of these only cart_id, payment_type and amount are permitted to be sent in by the controller. The other two are assigned internally in the controller create action.
 
-8. Order of callbacks in the payment concern:
+8. Order of callbacks in the payment concern, all these callbacks are triggered in this order, because
 
-    1. before_save : it is called before_create or before_update. 
+    1. before_save : First calls a function called "set_cart". 
        In this callback an attr_accessor called "cart" is set on the payment. This is the cart which the payment is being made to. After setting the cart, it also calls "prepare_cart", on the cart instance.
-    2. Prepare_cart : This function is defined in the CartConcern. It does the following:
+       Prepare_cart : This function is defined in the CartConcern. It does the following:
         1. **find_cart_items** : Refers to array of all items in the cart. Sets them as an array attr_accessor on the cart called "cart_items".
         2. **set_cart_price** : Refers to the total price of all items in the cart.
 Adds the prices of all the cart_items set above and totals them, and sets them on an attr_accessor called "cart_price".
@@ -76,26 +76,11 @@ Takes all the payments that have this cart_id on them, and sets them as an array
 This is calculated by taking all the payments made to the cart(set above) and then adding their amounts. It simultaneously also sets the cart_credit to the same amount. Basically the credit is initially all the money paid into the cart.
         5. **set_cart_pending_balance**: Refers to how much money the customer owes the cart. It basically subtracts from the cart_price the cart_paid_amount.
 
-So at the end of prepare_cart we have set all the above as accessors on the cart. The cart_credit and cart_total_paid amount are the same and equal to the sum of all successfull payments on the cart.
-
-
-9. Before saving the payment, it will call a callback -> specific for the payment type.
-
-10. While the payment is being created, only callbacks for cash, cheque and card 
-    are called.
-    Callback for gateway is not called. Callback for gateway is called only on
-    payment #update
-
-11. Gateway is handled like this , because usually gateway's have a 
-    callback step from the gateway page.
-
-12. For gateway the flow is : payment #create -> payment #show -> redirect to gateway page
-    -> gateway page redirects on payment complete to payment #update -> do gateway callback
-    to check if the payment was valid.
-
-13. Payment has three statuses : success, failure or pending. Whenever a payment callback is successfull,
-    it updates the payment status to success. Otherwise to failure.
-
+    So at the end of prepare_cart we have set all the above as accessors on the cart. The cart_credit and 
+    cart_total_paid amount are the same and equal to the sum of all successfull payments on the cart.
+    
+   After this calls a function called **payment_callback**. This basically calls the right callback i.e cash, card, cheque or gateway based on the payment_type. It executes gateway only if the document is not new, i.e this is an update. It will call the other three, only if the document is_new, i.e this is a create. The payment callback yields a block -> this simply checks if the payment_status has changed and then calls update_cart_items_accepted described below.
+   
 14. When the payment_status changes, it triggers a callback to decide how many of the items,
     in the cart can be considered as to have been paid.
 
